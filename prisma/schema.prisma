@@ -1,0 +1,28 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Video {
+  id          String   @id @default(uuid()) @db.Uuid
+  userId      String?  @db.Uuid
+  prompt      String
+  imageUrl    String? // URL da imagem de referência no R2
+  audioUrl    String? // URL do áudio enviado pelo usuário no R2
+  aspectRatio String   @default("16:9")
+  duration    Int      @default(5)
+  status      String   @default("pending") // pending | processing | completed | failed
+  seedanceId  String?
+  videoUrl    String?
+  thumbnail   String?
+  error       String?
+  createdAt   DateTime @default(now()) @db.Timestamptz
+  updatedAt   DateTime @updatedAt @db.Timestamptz
+
+  @@index([status])
+  @@index([createdAt])
+}
