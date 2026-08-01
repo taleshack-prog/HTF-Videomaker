@@ -52,7 +52,7 @@ export async function submitVideoGeneration(input: SeedanceInput): Promise<strin
     aspect_ratio: input.aspectRatio ?? '16:9',
     duration: 'auto',
     resolution: input.resolution ?? '720p',
-    generate_audio: input.generateAudio ?? true,
+    generate_audio: false,
   };
 
   if (input.imageUrl) {

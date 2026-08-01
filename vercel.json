@@ -4,7 +4,7 @@
   "installCommand": "npm install",
   "functions": {
     "app/api/webhook/seedance/route.ts": {
-      "maxDuration": 60
+      "maxDuration": 300
     },
     "app/api/upload/route.ts": {
       "maxDuration": 30
