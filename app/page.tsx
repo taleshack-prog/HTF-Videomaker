@@ -26,7 +26,7 @@ interface HistoryItem {
 
 const ESTIMATED_TIME_SECONDS = 45; // Seedance Fast leva ~30-60s
 const POLL_INTERVAL_MS = 2000;
-const TIMEOUT_SECONDS = 180; // desiste após 3min (mux de áudio adiciona tempo)
+const TIMEOUT_SECONDS = 300; // desiste após 3min (mux de áudio adiciona tempo)
 
 export default function Home() {
   const [prompt, setPrompt] = useState('');

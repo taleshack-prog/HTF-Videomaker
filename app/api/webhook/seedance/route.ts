@@ -76,7 +76,7 @@ async function processWebhook(videoId: string, body: any): Promise<void> {
 
     // Falha reportada pela fal.ai
     if (body?.status !== 'OK') {
-      const errMsg = JSON.stringify(body).slice(0, 2000);
+      const errMsg = typeof body?.error === 'string' ? body.error : (body?.payload_error ?? 'Falha no processamento do video');
       await prisma.video.update({
         where: { id: videoId },
         data: { status: 'failed', error: errMsg },
