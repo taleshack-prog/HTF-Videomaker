@@ -50,7 +50,7 @@ export async function submitVideoGeneration(input: SeedanceInput): Promise<strin
   const body: Record<string, unknown> = {
     prompt: input.prompt,
     aspect_ratio: input.aspectRatio ?? '16:9',
-    duration: String(input.duration ?? 5),
+    duration: 'auto',
     resolution: input.resolution ?? '720p',
     generate_audio: input.generateAudio ?? true,
   };
