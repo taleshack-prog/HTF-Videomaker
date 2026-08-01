@@ -23,7 +23,7 @@ export async function POST(request: NextRequest) {
     // 1. Cria o registro no banco (status: pending)
     const video = await prisma.video.create({
       data: {
-        prompt: prompt.replace(/\s+/g, ' ').trim(),
+        prompt: prompt.replace(/--\w+\s+\S+/g, '').replace(/\s+/g, ' ').trim(),
         imageUrl: imageUrl || null,
         audioUrl: audioUrl || null,
         aspectRatio,
